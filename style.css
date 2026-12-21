@@ -188,8 +188,21 @@ body {
 .wrong-review h3 span { color: var(--wrong); }
 .wrong-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 10px; }
 .wrong-item { border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; background: #fff; }
-.wrong-item .wq { font-size: 14px; line-height: 1.6; margin-bottom: 8px; }
-.wrong-item .wa { font-size: 13px; }
+.wrong-item .wq { font-size: 14px; line-height: 1.6; margin-bottom: 10px; }
+.wrong-item .wa { font-size: 13px; margin-top: 10px; }
+.wrong-opts { display: flex; flex-direction: column; gap: 5px; }
+.wrong-opt {
+  display: flex; align-items: flex-start; gap: 8px;
+  font-size: 13px; line-height: 1.5; padding: 6px 10px;
+  border-radius: 8px; background: #fafbfc; color: var(--ink-sub);
+}
+.wrong-opt .wk { flex: 0 0 20px; font-weight: 700; }
+.wrong-opt .wv { flex: 1; }
+.wrong-opt .wt { flex: 0 0 auto; font-size: 12px; font-weight: 600; }
+.wrong-opt.is-answer { background: var(--green-soft); color: var(--green); }
+.wrong-opt.is-answer .wt { color: var(--green); }
+.wrong-opt.is-picked:not(.is-answer) { background: var(--wrong-soft); color: var(--wrong); }
+.wrong-opt.is-picked:not(.is-answer) .wt { color: var(--wrong); }
 .wrong-item .wa .yes { color: var(--green); font-weight: 600; }
 .wrong-item .wa .no { color: var(--wrong); }
 .wrong-empty { color: var(--green); font-size: 14px; text-align: center; padding: 18px; }

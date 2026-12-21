@@ -195,13 +195,7 @@
     $('btn-submit').classList.add('hide');
     $('btn-next').classList.add('show');
     $('btn-next').textContent = isLast ? '查看成绩 →' : '下一题 →';
-    // 自动进入下一题（用 token 防止手动点击后重复跳题）
-    var token = state.advanceToken;
-    setTimeout(function () {
-      if (token !== state.advanceToken) return;
-      if (state.pos < state.deck.length - 1) nextQuestion();
-      else endQuiz();
-    }, 900);
+    // 由用户手动点「下一题」，不再自动跳
   }
 
   function nextQuestion() {
@@ -247,16 +241,47 @@
     } else {
       state.wrongList.forEach(function (item) {
         var q = item.q;
+        var answer = q[4];
+        var picked = item.picked;
         var div = document.createElement('div');
         div.className = 'wrong-item';
+
         var wq = document.createElement('div');
         wq.className = 'wq';
         wq.textContent = q[2];
+        div.appendChild(wq);
+
+        // 列出所有选项，标出正确答案与用户所答
+        var listOpts = document.createElement('div');
+        listOpts.className = 'wrong-opts';
+        q[3].forEach(function (opt) {
+          var key = opt[0], val = opt[1];
+          var isAnswer = answer.indexOf(key) !== -1;
+          var isPicked = picked.indexOf(key) !== -1;
+          var row = document.createElement('div');
+          row.className = 'wrong-opt' + (isAnswer ? ' is-answer' : '') + (isPicked ? ' is-picked' : '');
+          var k = document.createElement('span');
+          k.className = 'wk';
+          k.textContent = key;
+          var v = document.createElement('span');
+          v.className = 'wv';
+          v.textContent = val;
+          var tag = document.createElement('span');
+          tag.className = 'wt';
+          if (isAnswer && isPicked) tag.textContent = '✓ 你选对';
+          else if (isAnswer) tag.textContent = '✓ 正确答案';
+          else if (isPicked) tag.textContent = '✗ 你选错';
+          row.appendChild(k);
+          row.appendChild(v);
+          row.appendChild(tag);
+          listOpts.appendChild(row);
+        });
+        div.appendChild(listOpts);
+
         var wa = document.createElement('div');
         wa.className = 'wa';
-        wa.innerHTML = '你的答案 <span class="no">' + (item.picked || '未答') +
-          '</span> · 正确答案 <span class="yes">' + q[4] + '</span>';
-        div.appendChild(wq);
+        wa.innerHTML = '你的答案 <span class="no">' + (picked || '未答') +
+          '</span> · 正确答案 <span class="yes">' + answer + '</span>';
         div.appendChild(wa);
         list.appendChild(div);
       });
