@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="习近平新时代中国特色社会主义思想 快问快答刷题练习">
+<title>快问快答 · 习思想题库</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="bg-deco" aria-hidden="true"></div>
+
+<main id="app">
+  <!-- ========== 开始页 ========== -->
+  <section id="screen-start" class="screen active">
+    <div class="card start-card">
+      <div class="brand">
+        <div class="brand-mark">思</div>
+        <div class="brand-text">
+          <h1>快问快答</h1>
+          <p>习近平新时代中国特色社会主义思想 · 题库练习</p>
+        </div>
+      </div>
+
+      <div class="stats-row">
+        <div class="stat">
+          <span class="stat-num" id="stat-total">--</span>
+          <span class="stat-label">总题数</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-single">--</span>
+          <span class="stat-label">单选题</span>
+        </div>
+        <div class="stat">
+          <span class="stat-num" id="stat-multi">--</span>
+          <span class="stat-label">多选题</span>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">练习模式</label>
+        <div class="segmented" id="mode-group">
+          <button class="seg active" data-mode="all">全部混合</button>
+          <button class="seg" data-mode="single">仅单选</button>
+          <button class="seg" data-mode="multi">仅多选</button>
+        </div>
+      </div>
+
+      <div class="field">
+        <label class="field-label">本轮题量</label>
+        <div class="segmented" id="count-group">
+          <button class="seg" data-count="10">10 题</button>
+          <button class="seg active" data-count="20">20 题</button>
+          <button class="seg" data-count="50">50 题</button>
+          <button class="seg" data-count="0">全部</button>
+        </div>
+      </div>
+
+      <button class="btn btn-primary btn-lg" id="btn-start">开始快问快答</button>
+
+      <p class="hint">
+        单选点选项即判题 · 多选选完点提交 · 键盘 A–F 选项、Enter 提交、S 结束
+      </p>
+    </div>
+  </section>
+
+  <!-- ========== 答题页 ========== -->
+  <section id="screen-quiz" class="screen">
+    <div class="quiz-top">
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progress-label">第 1 / 20 题</span>
+          <span id="timer-label">00:00</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+      </div>
+      <div class="score-pills">
+        <span class="pill pill-right">对 <b id="score-right">0</b></span>
+        <span class="pill pill-wrong">错 <b id="score-wrong">0</b></span>
+        <span class="pill pill-rate">正确率 <b id="score-rate">--</b></span>
+      </div>
+    </div>
+
+    <div class="card question-card" id="question-card">
+      <div class="q-head">
+        <span class="q-type" id="q-type">单选题</span>
+        <span class="q-index" id="q-index">第 1 题</span>
+      </div>
+      <p class="q-text" id="q-text">题目加载中…</p>
+      <div class="options" id="options"></div>
+      <div class="q-feedback" id="q-feedback"></div>
+    </div>
+
+    <div class="quiz-actions">
+      <button class="btn btn-ghost" id="btn-stop">停 · 结束本轮</button>
+      <button class="btn btn-primary" id="btn-submit">提交答案 <span class="kbd">Enter</span></button>
+      <button class="btn btn-next" id="btn-next">下一题 →</button>
+    </div>
+  </section>
+
+  <!-- ========== 结果页 ========== -->
+  <section id="screen-result" class="screen">
+    <div class="card result-card">
+      <div class="result-head">
+        <div class="result-icon" id="result-icon">✓</div>
+        <h2>本轮结束</h2>
+        <p id="result-subtitle">再接再厉！</p>
+      </div>
+
+      <div class="result-score">
+        <div class="big-score"><span id="result-rate">0</span><small>%</small></div>
+        <div class="big-score-label">正确率</div>
+      </div>
+
+      <div class="result-grid">
+        <div class="result-cell"><span id="result-right">0</span><small>答对</small></div>
+        <div class="result-cell"><span id="result-wrong">0</span><small>答错</small></div>
+        <div class="result-cell"><span id="result-total">0</span><small>已答</small></div>
+        <div class="result-cell"><span id="result-time">00:00</span><small>用时</small></div>
+      </div>
+
+      <div class="wrong-review" id="wrong-review">
+        <h3>错题回顾 <span id="wrong-count">0</span></h3>
+        <div class="wrong-list" id="wrong-list"></div>
+      </div>
+
+      <div class="result-actions">
+        <button class="btn btn-primary btn-lg" id="btn-again">再来一轮</button>
+        <button class="btn btn-ghost" id="btn-back">返回首页</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script src="questions.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
